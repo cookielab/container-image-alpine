@@ -6,5 +6,18 @@
   ],
   "assignees": [
     "stepanclb"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Base image version in the workflow env, after a comment # renovate: datasource=<d> depName=<n> versioning=<v>",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+\\w+_version: [\"']?(?<currentValue>[^\"'\\s]+)[\"']?"
+      ],
+      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}docker{{/if}}"
+    }
   ]
 }

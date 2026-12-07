@@ -7,6 +7,7 @@ on:
       - '**'
 
 env:
+  # renovate: datasource=docker depName=alpine versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$
   alpine_version: '3.21'
 
 jobs:
